@@ -137,21 +137,22 @@ a.btn{text-decoration:none}
 <script>
 const APPS = [
  {icon:"🎯", fach:"Prüfungsvorbereitung", kurz:"Prüfungsfit", lf:"LF 9 · LF 11 · Gesellenprüfung",
-  text:"Schulhausrallye „Funkstille im Schulhaus“, Wiederholung EMA, BMA und Kommunikationstechnik …", url:"https://bs1-et.github.io/EIE13-Pruefungsfit/", speicher:""},
+  text:"Schulhausrallye „Funkstille im Schulhaus“, Wiederholung EMA, BMA und Kommunikationstechnik …", url:"https://bs1-et.github.io/EIE13-Pruefungsfit/", speicher:"pruefungsfit_eie13_v1"},
   {icon:"📟", fach:"Gerätebedienung KWS VAROS 106", kurz:"Anleitung", lf:"LF 11 · Übertragungs- und Kommunikationstechnik",
-  text:"Antennenmessgerät Schritt für Schritt bedienen: Messmodus wählen, DVB-S/S2 und DVB-C messen, Anzeige lesen und bewerten.", url:"https://bs1-et.github.io/EIE-UeK-KWS-VAROS106/geraete.html", speicher:"", anl:1},
+  text:"Antennenmessgerät Schritt für Schritt bedienen: DVB-S/S2 und DVB-C messen, Anzeige lesen und bewerten. Im freien Modus probierst du das Gerät selbst aus.", url:"https://bs1-et.github.io/EIE-UeK-KWS-VAROS106/geraete.html", speicher:"", anl:1},
   {icon:"➕", fach:"Weitere Apps folgen", kurz:"", lf:"", text:"Hier kommen später weitere Übungen dazu.", url:"", speicher:""}
 ];
 function fortschritt(key){
  try{ const s=JSON.parse(localStorage.getItem(key)); if(!s||!s.quiz) return null;
-  const werte=Object.values(s.quiz); if(!werte.length) return null; return {bestanden:werte.filter(v=>v>=80).length, versucht:werte.length}; }catch(e){ return null; }
+  const geuebt=[s.fach,s.plan,s.trainer].some(o=>o&&Object.keys(o).length);
+  const werte=Object.values(s.quiz); if(!werte.length) return geuebt?{bestanden:0, versucht:0}:null; return {bestanden:werte.filter(v=>v>=80).length, versucht:werte.length}; }catch(e){ return null; }
 }
 document.getElementById("apps").innerHTML = APPS.map(a=>{
  if(!a.url) return `<div class="station zu"><div class="app"><div class="icon">${a.icon}</div><div><h3>${a.fach}</h3><p>${a.text}</p></div></div></div>`;
  const f=fortschritt(a.speicher);
  return `<a class="station" href="${a.url}"><div class="app"><div class="icon">${a.icon}</div><div>
   <div class="nr">${a.kurz}</div><h3>${a.fach}</h3><p class="klein">${a.lf}</p><p>${a.text}</p>
-  <div class="status">${a.anl?"":f?`Quizze bestanden: ${f.bestanden} von ${f.versucht} begonnenen`:"Noch nicht begonnen"}</div>
+  <div class="status">${a.anl?"":f&&!f.versucht?"Begonnen – noch kein Quiz gemacht":f?`Quizze bestanden: ${f.bestanden} von ${f.versucht} begonnenen`:"Noch nicht begonnen"}</div>
   <span class="btn">${a.anl?"Anleitung":"App"} öffnen →</span></div></div></a>`;
 }).join("");
 </script>
