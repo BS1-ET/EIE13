@@ -138,6 +138,8 @@ a.btn{text-decoration:none}
 const APPS = [
  {icon:"🎯", fach:"Prüfungsvorbereitung", kurz:"Prüfungsfit", lf:"LF 9 · LF 11 · Gesellenprüfung",
   text:"Schulhausrallye „Funkstille im Schulhaus“, Wiederholung EMA, BMA und Kommunikationstechnik …", url:"https://bs1-et.github.io/EIE13-Pruefungsfit/", speicher:""},
+  {icon:"📟", fach:"Gerätebedienung KWS VAROS 106", kurz:"Anleitung", lf:"LF 11 · Übertragungs- und Kommunikationstechnik",
+  text:"Antennenmessgerät Schritt für Schritt bedienen: Messmodus wählen, DVB-S/S2 und DVB-C messen, Anzeige lesen und bewerten.", url:"https://bs1-et.github.io/EIE-UeK-KWS-VAROS106/geraete.html", speicher:"", anl:1},
   {icon:"➕", fach:"Weitere Apps folgen", kurz:"", lf:"", text:"Hier kommen später weitere Übungen dazu.", url:"", speicher:""}
 ];
 function fortschritt(key){
@@ -149,8 +151,8 @@ document.getElementById("apps").innerHTML = APPS.map(a=>{
  const f=fortschritt(a.speicher);
  return `<a class="station" href="${a.url}"><div class="app"><div class="icon">${a.icon}</div><div>
   <div class="nr">${a.kurz}</div><h3>${a.fach}</h3><p class="klein">${a.lf}</p><p>${a.text}</p>
-  <div class="status">${f?`Quizze bestanden: ${f.bestanden} von ${f.versucht} begonnenen`:"Noch nicht begonnen"}</div>
-  <span class="btn">App öffnen →</span></div></div></a>`;
+  <div class="status">${a.anl?"":f?`Quizze bestanden: ${f.bestanden} von ${f.versucht} begonnenen`:"Noch nicht begonnen"}</div>
+  <span class="btn">${a.anl?"Anleitung":"App"} öffnen →</span></div></div></a>`;
 }).join("");
 </script>
 </body>
